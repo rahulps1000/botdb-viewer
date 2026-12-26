@@ -41,6 +41,10 @@ export async function callDb<T extends DbRequest>(
         : "You're offline. Reconnect to the internet, then try again.",
     );
   });
+  if (response.status === 429) {
+    // Comes from the host's rate limit as plain text, not from our API route.
+    throw new RequestError("unexpected", "Too many requests. Wait a minute, then try again.");
+  }
   const body = await response.json().catch(() => null);
   if (!response.ok || !body) {
     const error = (body as ErrorResult | null)?.error;

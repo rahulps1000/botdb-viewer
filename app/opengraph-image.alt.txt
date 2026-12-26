@@ -1,0 +1,1 @@
+BotDB Viewer. See inside your Telegram bot's database. Open source. Read-only.

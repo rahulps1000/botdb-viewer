@@ -1,0 +1,28 @@
+name: Suggest an idea
+description: Something that would make BotDB Viewer more useful
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        BotDB Viewer only reads data, so ideas that change data won't be added.
+        **Never post your access token or private data.**
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you send
+      options:
+        - label: I removed all access tokens and private data
+          required: true

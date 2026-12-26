@@ -9,8 +9,10 @@
 
 BotDB Viewer is an open-source, read-only database viewer for [Telegram Serverless](https://core.telegram.org/bots/serverless) bots. Paste your bot's Serverless access token and browse its tables in your browser. There are no accounts, and nothing to install.
 
-<!-- Replace this line with a screenshot: ![The orders table in BotDB Viewer](docs/screenshot.png) -->
-> **Screenshot to add:** the viewer with a table open.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/screenshots/viewer-dark.png">
+  <img src="public/screenshots/viewer-light.png" alt="The orders table open in BotDB Viewer, with sample data">
+</picture>
 
 <!-- Replace this line with the address of the live site after the first deployment. -->
 > **Demo link to add:** the live site. Its **Try the demo** button works without a bot.

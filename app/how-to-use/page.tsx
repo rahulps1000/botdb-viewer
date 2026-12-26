@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { Article, Section } from "@/components/article";
 import { TextLink } from "@/components/text-link";
@@ -11,12 +12,14 @@ export const metadata: Metadata = {
   description: "Get your Serverless access token, connect your bot, and browse, search, query and export its data.",
 };
 
-/** Marks where a real screenshot goes. */
-function Screenshot({ of }: { of: string }) {
+/** CSS shows the screenshot that matches the theme. */
+function Screenshot({ name, alt }: { name: string; alt: string }) {
+  const image = { width: 1800, height: 1080, sizes: "(min-width: 1024px) 45rem, 100vw" };
   return (
-    <figure className="grid min-h-40 place-content-center rounded-lg border border-dashed border-input p-6 text-center text-muted-foreground">
-      <figcaption>Screenshot to add: {of}</figcaption>
-    </figure>
+    <div className="overflow-hidden rounded-lg border">
+      <Image src={`/screenshots/${name}-light.png`} alt={alt} {...image} className="dark:hidden" />
+      <Image src={`/screenshots/${name}-dark.png`} alt={alt} {...image} className="hidden dark:block" />
+    </div>
   );
 }
 
@@ -124,7 +127,6 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
           <li>Open CLI Access.</li>
           <li>Copy the Access token. It starts with “app”, then numbers and a colon.</li>
         </ol>
-        <Screenshot of="the Access token in @BotFather, with the token itself covered" />
         <p>
           This is not your bot&apos;s normal API token. It can change your bot&apos;s code, so never post it in a chat, an
           issue or a screenshot.
@@ -144,7 +146,7 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
           <li>Paste the token into Serverless access token.</li>
           <li>Choose Connect. Your first table opens.</li>
         </ol>
-        <Screenshot of="the Connect page" />
+        <Screenshot name="connect" alt="The Connect page, with the token field, the Connect button and the Try the demo button" />
       </>
     ),
   },
@@ -167,7 +169,10 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
         <p>
           Values appear exactly as the database stores them. Yes and no are often 1 and 0, and dates are often long numbers.
         </p>
-        <Screenshot of="a table with a search and a sorted column" />
+        <Screenshot
+          name="search-and-sort"
+          alt="The orders table, searched for “lemon” and sorted by quantity, which has an arrow beside its name"
+        />
       </>
     ),
   },

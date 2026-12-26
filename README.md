@@ -14,8 +14,7 @@ BotDB Viewer is an open-source, read-only database viewer for [Telegram Serverle
   <img src="public/screenshots/viewer-light.png" alt="The orders table open in BotDB Viewer, with sample data">
 </picture>
 
-<!-- Replace this line with the address of the live site after the first deployment. -->
-> **Demo link to add:** the live site. Its **Try the demo** button works without a bot.
+**[Open BotDB Viewer](https://botdb-viewer.vercel.app)**, and choose **Try the demo** to look around without a bot.
 
 ## What it does
 
